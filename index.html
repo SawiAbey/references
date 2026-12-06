@@ -3,73 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffafd">
+  <meta name="theme-color" content="#fbfcff">
   <meta name="description" content="References for a master's thesis defense.">
   <title>References</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #302a2d;
-      --muted: #71676c;
-      --pink: #e8cbd8;
-      --pink-light: #fffafd;
-      --line: #eee3e8;
+      --ink: #292b34;
+      --muted: #686b78;
+      --blue: #5BCEFA;
+      --pink: #F5A9B8;
       --paper: #fff;
+      --line: #e8eaf0;
+      --canvas: #fbfcff;
     }
 
     * { box-sizing: border-box; }
 
     body {
+      min-height: 100vh;
       margin: 0;
-      background: var(--pink-light);
       color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 8%, rgb(91 206 250 / 12%), transparent 29rem),
+        radial-gradient(ellipse at 92% 17%, rgb(245 169 184 / 13%), transparent 27rem),
+        var(--canvas);
       font-family: Georgia, "Times New Roman", serif;
       line-height: 1.65;
     }
 
-    header {
-      border-top: 5px solid var(--pink);
-      padding: 3.5rem 1.25rem 2.5rem;
+    .page-header {
+      padding: clamp(3.5rem, 9vw, 6rem) 1.25rem 3.25rem;
       text-align: center;
     }
 
-    header p {
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
       margin: 0;
       color: var(--muted);
       font-family: system-ui, sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.16em;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.17em;
       text-transform: uppercase;
     }
 
+    .eyebrow::before,
+    .eyebrow::after {
+      width: 1.5rem;
+      height: 1px;
+      background: linear-gradient(90deg, var(--blue), var(--pink));
+      content: "";
+    }
+
     h1 {
-      margin: 0.4rem 0 0;
-      font-size: clamp(2.2rem, 7vw, 3.4rem);
+      margin: 0.65rem 0 0;
+      font-size: clamp(2.6rem, 8vw, 4.4rem);
       font-weight: 400;
-      letter-spacing: 0.02em;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+    }
+
+    .title-rule {
+      width: 3.25rem;
+      height: 3px;
+      margin: 1.25rem auto 0;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--pink));
     }
 
     main {
-      width: min(100% - 2rem, 46rem);
-      margin: 0 auto 4rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+      width: min(100% - 2.5rem, 67rem);
+      margin: 0 auto 5rem;
     }
 
     section {
-      margin: 1rem 0;
-      padding: 1.5rem clamp(1.25rem, 5vw, 2rem);
-      background: var(--paper);
+      position: relative;
+      overflow: hidden;
+      min-height: 12.5rem;
+      padding: 1.75rem 1.5rem;
       border: 1px solid var(--line);
-      border-radius: 6px;
-      box-shadow: 0 4px 18px rgb(65 40 52 / 3%);
+      border-radius: 10px;
+      background: rgb(255 255 255 / 92%);
+      box-shadow: 0 8px 26px rgb(40 48 68 / 5%);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    section::before {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: var(--blue);
+      content: "";
+    }
+
+    section:nth-child(2)::before { background: var(--pink); }
+    section:nth-child(3)::before {
+      background: linear-gradient(var(--blue), var(--pink));
+    }
+
+    section:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgb(40 48 68 / 8%);
     }
 
     h2 {
-      margin: 0 0 0.45rem;
-      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      margin: 0 0 1.2rem;
+      font-size: clamp(1.2rem, 2vw, 1.5rem);
       font-weight: 400;
+      line-height: 1.35;
     }
 
-    section p { margin: 0; color: var(--muted); }
+    section p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
 
     footer {
       padding: 0 1rem 2rem;
@@ -78,12 +132,32 @@
       font-size: 0.8rem;
       text-align: center;
     }
+
+    @media (max-width: 760px) {
+      main {
+        grid-template-columns: 1fr;
+        width: min(100% - 2rem, 36rem);
+        gap: 0.9rem;
+      }
+
+      section { min-height: 0; padding: 1.4rem 1.35rem; }
+      h2 { margin-bottom: 0.65rem; }
+      .page-header { padding-bottom: 2.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <p>Sawi Abey</p>
+  <header class="page-header">
+    <p class="eyebrow">Sawi Abey</p>
     <h1>References</h1>
+    <div class="title-rule" aria-hidden="true"></div>
   </header>
 
   <main>
